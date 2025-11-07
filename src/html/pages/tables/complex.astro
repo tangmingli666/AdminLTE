@@ -1,0 +1,445 @@
+---
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE 4 | Complex Tables"
+const path = "../../../dist"
+const mainPage = "tables"
+const page = "complex";
+
+// 模拟用户角色和数据
+const userRole = "admin";
+
+const tableData = [
+  {
+    id: 1,
+    name: "部门A",
+    parentId: null,
+    manager: "张三",
+    members: 20,
+    status: "active",
+    children: [
+      {
+        id: 2,
+        name: "部门A1",
+        parentId: 1,
+        manager: "李四",
+        members: 10,
+        status: "active",
+        children: [
+          { id: 3, name: "部门A11", parentId: 2, manager: "王五", members: 5, status: "active", children: [] },
+          { id: 4, name: "部门A12", parentId: 2, manager: "赵六", members: 5, status: "inactive", children: [] }
+        ]
+      },
+      { id: 5, name: "部门A2", parentId: 1, manager: "孙七", members: 10, status: "active", children: [] }
+    ]
+  },
+  {
+    id: 6,
+    name: "部门B",
+    parentId: null,
+    manager: "周八",
+    members: 15,
+    status: "active",
+    children: []
+  }
+];
+
+// 递归构建树形结构HTML
+function buildTreeHtml(data, parentId = null, level = 0) {
+  const items = data.filter(item => item.parentId === parentId);
+  if (items.length === 0) return "";
+
+  let html = "";
+  for (const item of items) {
+    const hasChildren = item.children.length > 0;
+    const indent = "&nbsp;&nbsp;&nbsp;".repeat(level);
+    html += `
+      <tr data-id='${item.id}' data-parent-id='${item.parentId || ""}' ${hasChildren ? "class='has-children'" : ""} data-level='${level}'>
+        <td><input type='checkbox' class='row-checkbox' value='${item.id}' /></td>
+        <td>
+          ${indent}
+          ${hasChildren ? `<span class='expand-icon'>+</span>` : ""}
+          ${item.name}
+        </td>
+        <td>${item.manager}</td>
+        <td>${item.members}</td>
+        <td>
+          <span class='badge ${item.status === "active" ? "bg-success" : "bg-danger"}'>
+            ${item.status}
+          </span>
+        </td>
+        <td>
+          <button class='btn btn-sm btn-primary edit-btn' data-id='${item.id}'>编辑</button>
+        </td>
+      </tr>
+    `;
+    // 递归添加子节点
+    html += buildTreeHtml(item.children, item.id, level + 1);
+  }
+  return html;
+}
+
+// 构建表格HTML
+const tableHtml = buildTreeHtml(tableData);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <Head title={title} path={path} />
+    <style>
+      .has-children > td:nth-child(2) {
+        cursor: pointer;
+      }
+      .expand-icon {
+        display: inline-block;
+        width: 16px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .row-checkbox {
+        margin: 0;
+      }
+      .filter-container {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .treeview-row {
+        display: table-row;
+      }
+    </style>
+  </head>
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <main class="app-main">
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Complex Tables</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Complex Tables</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-content">
+          <div class="container-fluid">
+            <!-- 筛选条件 -->
+            <div class="filter-container">
+              <div class="filter-group">
+                <label for="name-filter" class="form-label">名称:</label>
+                <input type="text" id="name-filter" class="form-control form-control-sm" placeholder="搜索名称">
+              </div>
+              <div class="filter-group">
+                <label for="manager-filter" class="form-label">经理:</label>
+                <input type="text" id="manager-filter" class="form-control form-control-sm" placeholder="搜索经理">
+              </div>
+              <div class="filter-group">
+                <label for="status-filter" class="form-label">状态:</label>
+                <select id="status-filter" class="form-control form-control-sm">
+                  <option value="">全部</option>
+                  <option value="active">活跃</option>
+                  <option value="inactive"> inactive</option>
+                </select>
+              </div>
+              <button id="filter-btn" class="btn btn-sm btn-primary">筛选</button>
+              <button id="reset-btn" class="btn btn-sm btn-secondary">重置</button>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="mb-3">
+              ${userRole === "admin" ? `
+                <button id="batch-delete-btn" class="btn btn-sm btn-danger">批量删除</button>
+                <button id="export-excel-btn" class="btn btn-sm btn-success">导出Excel</button>
+              ` : ""}
+            </div>
+
+            <!-- 表格 -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">树形结构表格</h3>
+              </div>
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" id="select-all" /></th>
+                      <th>名称</th>
+                      <th>经理</th>
+                      <th>成员数</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="table-body">
+                    ${tableHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+
+    <!-- 编辑表单模态框 -->
+    <div class="modal fade" id="edit-modal" tabindex="-1" aria-labelledby="edit-modal-label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="edit-modal-label">编辑部门</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="edit-form">
+              <input type="hidden" id="edit-id" name="id">
+              <div class="mb-3">
+                <label for="edit-name" class="form-label">名称</label>
+                <input type="text" class="form-control" id="edit-name" name="name" required minlength="2">
+              </div>
+              <div class="mb-3">
+                <label for="edit-manager" class="form-label">经理</label>
+                <input type="text" class="form-control" id="edit-manager" name="manager" required minlength="2">
+              </div>
+              <div class="mb-3">
+                <label for="edit-members" class="form-label">成员数</label>
+                <input type="number" class="form-control" id="edit-members" name="members" required min="1">
+              </div>
+              <div class="mb-3">
+                <label for="edit-status" class="form-label">状态</label>
+                <select class="form-select" id="edit-status" name="status" required>
+                  <option value="active">活跃</option>
+                  <option value="inactive"> inactive</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+            <button type="button" class="btn btn-primary" id="save-edit-btn">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Scripts path={path} />
+    <script>
+      // 树形结构展开/折叠
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('expand-icon')) {
+          const icon = e.target;
+          const row = icon.closest('tr');
+          const currentLevel = parseInt(row.dataset.level);
+          const nextRows = Array.from(row.parentNode.children);
+          let foundNextLevel = false;
+          let shouldHide = true;
+          
+          // 检查当前行的展开状态
+          if (icon.textContent === '-') {
+            shouldHide = true;
+          } else if (icon.textContent === '+') {
+            shouldHide = false;
+          }
+          
+          // 切换图标
+          icon.textContent = shouldHide ? '+' : '-';
+          
+          // 处理所有后续行
+          for (let i = nextRows.indexOf(row) + 1; i < nextRows.length; i++) {
+            const nextRow = nextRows[i];
+            const nextLevel = parseInt(nextRow.dataset.level);
+            
+            if (nextLevel <= currentLevel) {
+              break;
+            }
+            
+            if (nextLevel === currentLevel + 1) {
+              foundNextLevel = true;
+              if (shouldHide) {
+                nextRow.style.display = 'none';
+                // 递归隐藏子节点
+                const expandIcon = nextRow.querySelector('.expand-icon');
+                if (expandIcon) {
+                  expandIcon.textContent = '+';
+                }
+              } else {
+                nextRow.style.display = 'table-row';
+              }
+            }
+          }
+        }
+      });
+
+      // 全选/取消全选
+      document.getElementById('select-all').addEventListener('change', function(e) {
+        const checkboxes = document.querySelectorAll('.row-checkbox');
+        checkboxes.forEach(checkbox => {
+          checkbox.checked = e.target.checked;
+        });
+      });
+
+      // 筛选功能
+      document.getElementById('filter-btn').addEventListener('click', function() {
+        const nameFilter = document.getElementById('name-filter').value.toLowerCase();
+        const managerFilter = document.getElementById('manager-filter').value.toLowerCase();
+        const statusFilter = document.getElementById('status-filter').value;
+        
+        const rows = document.querySelectorAll('#table-body tr');
+        rows.forEach(row => {
+          const name = row.children[1].textContent.toLowerCase().trim();
+          const manager = row.children[2].textContent.toLowerCase();
+          const status = row.children[4].querySelector('.badge').textContent.toLowerCase();
+          
+          let show = true;
+          if (nameFilter && !name.includes(nameFilter)) show = false;
+          if (managerFilter && !manager.includes(managerFilter)) show = false;
+          if (statusFilter && status !== statusFilter) show = false;
+          
+          row.style.display = show ? 'table-row' : 'none';
+        });
+      });
+
+      // 重置筛选
+      document.getElementById('reset-btn').addEventListener('click', function() {
+        document.getElementById('name-filter').value = '';
+        document.getElementById('manager-filter').value = '';
+        document.getElementById('status-filter').value = '';
+        
+        const rows = document.querySelectorAll('#table-body tr');
+        rows.forEach(row => {
+          row.style.display = 'table-row';
+        });
+      });
+
+      // 批量删除
+      document.getElementById('batch-delete-btn')?.addEventListener('click', function() {
+        const checkedCheckboxes = document.querySelectorAll('.row-checkbox:checked');
+        const ids = Array.from(checkedCheckboxes).map(checkbox => checkbox.value);
+        
+        if (ids.length === 0) {
+          alert('请选择要删除的行');
+          return;
+        }
+        
+        if (confirm(`确定要删除选中的 ${ids.length} 行吗？`)) {
+          // 这里可以添加实际的删除逻辑
+          console.log('删除行:', ids);
+          alert('删除成功');
+        }
+      });
+
+      // Excel导出
+      document.getElementById('export-excel-btn')?.addEventListener('click', function() {
+        const table = document.querySelector('.table');
+        const rows = table.querySelectorAll('tr');
+        let csvContent = 'data:text/csv;charset=utf-8,';
+        
+        rows.forEach(row => {
+          const cols = row.querySelectorAll('td, th');
+          const rowContent = Array.from(cols)
+            .map(col => {
+              const text = col.textContent.trim();
+              return `"${text}"`;
+            })
+            .join(',');
+          csvContent += rowContent + '\r\n';
+        });
+        
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement('a');
+        link.setAttribute('href', encodedUri);
+        link.setAttribute('download', 'complex_table.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // 编辑表单回显
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('edit-btn')) {
+          const btn = e.target;
+          const id = btn.dataset.id;
+          const row = btn.closest('tr');
+          
+          const name = row.children[1].textContent.trim().replace(/^[+\-\s]/, '');
+          const manager = row.children[2].textContent;
+          const members = row.children[3].textContent;
+          const status = row.children[4].querySelector('.badge').textContent;
+          
+          document.getElementById('edit-id').value = id;
+          document.getElementById('edit-name').value = name;
+          document.getElementById('edit-manager').value = manager;
+          document.getElementById('edit-members').value = members;
+          document.getElementById('edit-status').value = status;
+          
+          const editModal = new bootstrap.Modal(document.getElementById('edit-modal'));
+          editModal.show();
+        }
+      });
+
+      // 表单验证和保存
+      document.getElementById('save-edit-btn').addEventListener('click', function() {
+        const form = document.getElementById('edit-form');
+        
+        if (form.checkValidity()) {
+          const id = document.getElementById('edit-id').value;
+          const name = document.getElementById('edit-name').value;
+          const manager = document.getElementById('edit-manager').value;
+          const members = document.getElementById('edit-members').value;
+          const status = document.getElementById('edit-status').value;
+          
+          // 这里可以添加实际的保存逻辑
+          console.log('保存数据:', { id, name, manager, members, status });
+          
+          // 更新表格显示
+          const row = document.querySelector(`tr[data-id='${id}']`);
+          if (row) {
+            const nameCell = row.children[1];
+            const expandIcon = nameCell.querySelector('.expand-icon');
+            const level = parseInt(row.dataset.level);
+            const indent = "&nbsp;&nbsp;&nbsp;".repeat(level);
+            
+            if (expandIcon) {
+              nameCell.innerHTML = `${indent}${expandIcon.outerHTML} ${name}`;
+            } else {
+              nameCell.innerHTML = `${indent}${name}`;
+            }
+            
+            row.children[2].textContent = manager;
+            row.children[3].textContent = members;
+            const statusBadge = row.children[4].querySelector('.badge');
+            statusBadge.textContent = status;
+            statusBadge.className = `badge ${status === "active" ? "bg-success" : "bg-danger"}`;
+          }
+          
+          const editModal = bootstrap.Modal.getInstance(document.getElementById('edit-modal'));
+          editModal.hide();
+          alert('保存成功');
+        } else {
+          form.reportValidity();
+        }
+      });
+    </script>
+  </body>
+</html>

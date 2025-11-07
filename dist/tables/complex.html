@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminLTE 4 | Complex Tables</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../css/adminlte.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+        <!-- Topbar -->
+        <nav class="main-header navbar navbar-expand navbar-dark">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="bi bi-list"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block">
+                    <a href="../index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block">
+                    <a href="#" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+                        <i class="bi bi-arrows-fullscreen"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button">
+                        <i class="bi bi-list"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!-- Sidebar -->
+        <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="../index.html" class="brand-link">
+                    <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow">
+                    <span class="brand-text fw-light">AdminLTE 4</span>
+                </a>
+            </div>
+            <div class="sidebar-wrapper">
+                <nav class="mt-2">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation" aria-label="Main navigation" data-accordion="false" id="navigation">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon bi bi-speedometer"></i>
+                                <p>
+                                    Dashboard
+                                    <i class="nav-arrow bi bi-chevron-right"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="../index.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Dashboard v1</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../index2.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Dashboard v2</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../index3.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Dashboard v3</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../generate/theme.html" class="nav-link">
+                                <i class="nav-icon bi bi-palette"></i>
+                                <p>Theme Generate</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon bi bi-box-seam-fill"></i>
+                                <p>
+                                    Widgets
+                                    <i class="nav-arrow bi bi-chevron-right"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="../widgets/small-box.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Small Box</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../widgets/info-box.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>info Box</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="../widgets/cards.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Cards</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item menu-open">
+                            <a href="#" class="nav-link active">
+                                <i class="nav-icon bi bi-table"></i>
+                                <p>
+                                    Tables
+                                    <i class="nav-arrow bi bi-chevron-right"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="simple.html" class="nav-link">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Simple Tables</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="complex.html" class="nav-link active">
+                                        <i class="nav-icon bi bi-circle"></i>
+                                        <p>Complex Tables</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <!-- Main content -->
+        <main class="app-main">
+            <div class="app-content-header">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <h3 class="mb-0">Complex Tables</h3>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-end">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Complex Tables</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="app-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Data Table with Permissions</h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-danger" id="batch-delete-btn">
+                                            <i class="bi bi-trash"></i> Delete Selected
+                                        </button>
+                                        <button type="button" class="btn btn-success ms-2" id="export-excel-btn">
+                                            <i class="bi bi-file-earmark-excel"></i> Export Excel
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <input type="text" class="form-control" id="name-filter" placeholder="Filter by name">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select class="form-select" id="status-filter">
+                                                <option value="">All Status</option>
+                                                <option value="active">Active</option>
+                                                <option value="inactive">Inactive</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="date" class="form-control" id="date-filter">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button type="button" class="btn btn-primary" id="apply-filter-btn">
+                                                <i class="bi bi-filter"></i> Apply Filters
+                                            </button>
+                                            <button type="button" class="btn btn-secondary ms-2" id="reset-filter-btn">
+                                                <i class="bi bi-x-circle"></i> Reset
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <table id="complex-table" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th><input type="checkbox" id="select-all"></th>
+                                                <th>Name</th>
+                                                <th>Description</th>
+                                                <th>Status</th>
+                                                <th>Created At</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="table-body">
+                                            <!-- Table rows will be generated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer class="main-footer">
+            <strong>Copyright &copy; 2014-2025 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
+            All rights reserved.
+            <div class="float-right d-none d-sm-inline-block">
+                <b>Version</b> 4.0.0-rc5
+            </div>
+        </footer>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="../js/adminlte.js"></script>
+    <script>
+        // User role from server
+        const userRole = "admin";
+        
+        // Table data from server
+        const tableData = [
+            {
+                id: 1,
+                name: "Parent Item 1",
+                description: "This is a parent item",
+                status: "active",
+                created_at: "2023-01-01",
+                children: [
+                    {
+                        id: 2,
+                        name: "Child Item 1.1",
+                        description: "This is a child item",
+                        status: "active",
+                        created_at: "2023-01-02",
+                        children: []
+                    },
+                    {
+                        id: 3,
+                        name: "Child Item 1.2",
+                        description: "This is another child item",
+                        status: "inactive",
+                        created_at: "2023-01-03",
+                        children: []
+                    }
+                ]
+            },
+            {
+                id: 4,
+                name: "Parent Item 2",
+                description: "This is another parent item",
+                status: "active",
+                created_at: "2023-01-04",
+                children: [
+                    {
+                        id: 5,
+                        name: "Child Item 2.1",
+                        description: "This is a child item",
+                        status: "active",
+                        created_at: "2023-01-05",
+                        children: []
+                    }
+                ]
+            }
+        ];
+        
+        // Validation rules from server
+        const validationRules = {
+            name: { required: true, minLength: 3 },
+            description: { required: true },
+            status: { required: true }
+        };
+        
+        // Global variables
+        let filteredData = [...tableData];
+        let selectedRows = new Set();
+        
+        // Generate table rows recursively
+        function generateRows(data, level = 0) {
+            let rows = '';
+            data.forEach(item => {
+                const hasChildren = item.children && item.children.length > 0;
+                const indent = level * 20;
+                rows += `
+                    <tr data-id="${item.id}" data-level="${level}">
+                        <td><input type="checkbox" class="row-checkbox" value="${item.id}"></td>
+                        <td style="padding-left: ${indent}px;">
+                            ${hasChildren ? `<i class="bi bi-chevron-right tree-toggle"></i>` : ''}
+                            ${item.name}
+                        </td>
+                        <td>${item.description}</td>
+                        <td><span class="badge bg-${item.status === 'active' ? 'success' : 'danger'}">${item.status}</span></td>
+                        <td>${item.created_at}</td>
+                        <td>
+                            ${userRole !== 'viewer' ? `<button class="btn btn-sm btn-primary edit-btn" data-id="${item.id}"><i class="bi bi-pencil"></i></button>` : ''}
+                            ${userRole === 'admin' ? `<button class="btn btn-sm btn-danger delete-btn" data-id="${item.id}"><i class="bi bi-trash"></i></button>` : ''}
+                        </td>
+                    </tr>
+                `;
+                if (hasChildren) {
+                    rows += generateRows(item.children, level + 1);
+                }
+            });
+            return rows;
+        }
+        
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = generateRows(filteredData);
+            
+            // Initialize tree toggle
+            document.querySelectorAll('.tree-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    this.classList.toggle('bi-chevron-right');
+                    this.classList.toggle('bi-chevron-down');
+                    const row = this.closest('tr');
+                    const level = parseInt(row.dataset.level);
+                    const nextRows = Array.from(row.nextElementSiblings);
+                    
+                    nextRows.forEach(nextRow => {
+                        const nextLevel = parseInt(nextRow.dataset.level);
+                        if (nextLevel > level) {
+                            nextRow.style.display = nextRow.style.display === 'none' ? '' : 'none';
+                        } else {
+                            return;
+                        }
+                    });
+                });
+            });
+            
+            // Initialize row checkboxes
+            document.querySelectorAll('.row-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const id = parseInt(this.value);
+                    if (this.checked) {
+                        selectedRows.add(id);
+                    } else {
+                        selectedRows.delete(id);
+                    }
+                    updateSelectAll();
+                });
+            });
+            
+            // Initialize edit buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    openEditModal(id);
+                });
+            });
+            
+            // Initialize delete buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    deleteRow(id);
+                });
+            });
+        }
+        
+        // Update select all checkbox
+        function updateSelectAll() {
+            const selectAll = document.getElementById('select-all');
+            const allCheckboxes = document.querySelectorAll('.row-checkbox');
+            const allChecked = Array.from(allCheckboxes).every(cb => cb.checked);
+            const someChecked = Array.from(allCheckboxes).some(cb => cb.checked);
+            
+            selectAll.checked = allChecked;
+            selectAll.indeterminate = someChecked && !allChecked;
+        }
+        
+        // Select all rows
+        document.getElementById('select-all').addEventListener('change', function() {
+            const allCheckboxes = document.querySelectorAll('.row-checkbox');
+            allCheckboxes.forEach(cb => {
+                cb.checked = this.checked;
+                const id = parseInt(cb.value);
+                if (this.checked) {
+                    selectedRows.add(id);
+                } else {
+                    selectedRows.delete(id);
+                }
+            });
+        });
+        
+        // Apply filters
+        document.getElementById('apply-filter-btn').addEventListener('click', function() {
+            const nameFilter = document.getElementById('name-filter').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            const dateFilter = document.getElementById('date-filter').value;
+            
+            filteredData = [...tableData];
+            
+            // Filter by name
+            if (nameFilter) {
+                filteredData = filteredData.filter(item => {
+                    const matches = item.name.toLowerCase().includes(nameFilter);
+                    if (matches) return true;
+                    // Check children
+                    return item.children.some(child => child.name.toLowerCase().includes(nameFilter));
+                });
+            }
+            
+            // Filter by status
+            if (statusFilter) {
+                filteredData = filteredData.filter(item => {
+                    const matches = item.status === statusFilter;
+                    if (matches) return true;
+                    // Check children
+                    return item.children.some(child => child.status === statusFilter);
+                });
+            }
+            
+            // Filter by date
+            if (dateFilter) {
+                filteredData = filteredData.filter(item => {
+                    const matches = item.created_at === dateFilter;
+                    if (matches) return true;
+                    // Check children
+                    return item.children.some(child => child.created_at === dateFilter);
+                });
+            }
+            
+            renderTable();
+        });
+        
+        // Reset filters
+        document.getElementById('reset-filter-btn').addEventListener('click', function() {
+            document.getElementById('name-filter').value = '';
+            document.getElementById('status-filter').value = '';
+            document.getElementById('date-filter').value = '';
+            filteredData = [...tableData];
+            renderTable();
+        });
+        
+        // Batch delete
+        document.getElementById('batch-delete-btn').addEventListener('click', function() {
+            if (selectedRows.size === 0) {
+                alert('Please select rows to delete');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete selected rows?')) {
+                // In real app, you would send a request to server
+                console.log('Deleting rows:', Array.from(selectedRows));
+                selectedRows.clear();
+                renderTable();
+            }
+        });
+        
+        // Export to Excel
+        document.getElementById('export-excel-btn').addEventListener('click', function() {
+            // Simple Excel export implementation
+            const csvContent = "data:text/csv;charset=utf-8," +
+                "Name,Description,Status,Created At\n" +
+                filteredData.map(item => {
+                    return `${item.name},${item.description},${item.status},${item.created_at}`;
+                }).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "table_data.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // Open edit modal
+        function openEditModal(id) {
+            // Find the item
+            function findItem(data, id) {
+                for (const item of data) {
+                    if (item.id === id) return item;
+                    if (item.children) {
+                        const found = findItem(item.children, id);
+                        if (found) return found;
+                    }
+                }
+                return null;
+            }
+            
+            const item = findItem(tableData, id);
+            if (!item) return;
+            
+            // Create modal
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.innerHTML = `
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Edit Item</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="edit-form">
+                                <input type="hidden" name="id" value="${item.id}">
+                                <div class="mb-3">
+                                    <label for="edit-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="edit-name" name="name" value="${item.name}" required>
+                                    <div class="invalid-feedback">Name is required</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="edit-description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="edit-description" name="description" rows="3" required>${item.description}</textarea>
+                                    <div class="invalid-feedback">Description is required</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="edit-status" class="form-label">Status</label>
+                                    <select class="form-select" id="edit-status" name="status" required>
+                                        <option value="active" ${item.status === 'active' ? 'selected' : ''}>Active</option>
+                                        <option value="inactive" ${item.status === 'inactive' ? 'selected' : ''}>Inactive</option>
+                                    </select>
+                                    <div class="invalid-feedback">Status is required</div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary" id="save-edit-btn">Save changes</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Initialize Bootstrap modal
+            const bootstrapModal = new bootstrap.Modal(modal);
+            bootstrapModal.show();
+            
+            // Save edit
+            document.getElementById('save-edit-btn').addEventListener('click', function() {
+                const form = document.getElementById('edit-form');
+                if (form.checkValidity()) {
+                    // In real app, you would send a request to server
+                    const formData = new FormData(form);
+                    const updatedItem = Object.fromEntries(formData);
+                    console.log('Updating item:', updatedItem);
+                    bootstrapModal.hide();
+                    modal.remove();
+                } else {
+                    form.classList.add('was-validated');
+                }
+            });
+            
+            // Remove modal when hidden
+            modal.addEventListener('hidden.bs.modal', function() {
+                modal.remove();
+            });
+        }
+        
+        // Delete row
+        function deleteRow(id) {
+            if (confirm('Are you sure you want to delete this row?')) {
+                // In real app, you would send a request to server
+                console.log('Deleting row:', id);
+                renderTable();
+            }
+        }
+        
+        // Initialize table
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+        });
+    </script>
+</body>
+</html>
